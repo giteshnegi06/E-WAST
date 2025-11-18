@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoBin.in</title>
+  <link rel="stylesheet" href="output.css">
+</head>
+
+<body>
+
+  <head>
+    <nav class="h-fit">
+      <div class="flex justify-between items-center mx-3">
+        <div>
+          <img src="Photo/IMG-20251118-WA0001.png" alt="" class="h-10">
+          <img src="Photo/IMG-20251118-WA0002.png" alt="" class="h-4">
+        </div>
+        <div class="mr-1">
+          <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="full" height="30" viewBox="0,0,256,256">
+            <g fill-opacity="0.96078" fill="#101f40" fill-rule="nonzero" stroke="none" stroke-width="1"
+              stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray=""
+              stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none"
+              style="mix-blend-mode: normal">
+              <g transform="scale(5.12,5.12)">
+                <path d="M0,9v2h50v-2zM0,24v2h50v-2zM0,39v2h50v-2z"></path>
+              </g>
+            </g>
+
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </head>
+
+  <main>
+    <section class="bg-[#e9f8ec] py-15 px-2.5">
+      <div class="w-full h-fit">
+
+        <h1 class="text-[45px] leading-12 font-sans mb-5 text-[#0a2f16] font-medium">
+          Recycle Your E-Waste. Save the Planet.
+        </h1>
+
+        <p class="text-sm text-[#4c6b55] mb-5">
+          Schedule hassle-free pickup for your old mobiles, laptops, batteries & appliances.
+        </p>
+
+        <a href="#" class="bg-[#42b756] text-white py-2.5 px-4 rounded text-xs mr-2.5 inline-block" id="click"
+          onclick="but(event)">
+          Schedule Pickup
+        </a>
+
+        <a href="#" class="text-sm hover:text-[#42b756]">How it work</a>
+
+      </div>
+    </section>
+  </main>
+  <script>
+    function but(event) {
+      event.preventDefault();
+
+
+      document.getElementById("click").outerHTML =
+        `<input type="date" class="py-2.5 px-4 border rounded text-xs mr-2.5">`;
+    }
+
+  </script>
+</body>
+
+</html>
