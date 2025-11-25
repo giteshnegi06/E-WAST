@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Waste Recycling Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: nicer font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  </style>
+</head>
+<body class="bg-[#f5fbf6] text-[#042b21]">
+
+  <!-- HERO -->
+  <section class="bg-[#e4f7e7]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <!-- Left -->
+        <div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-[#052c23]">
+            Recycle Your <br />
+            E-Waste. Save <br />
+            the Planet.
+          </h1>
+          <p class="mt-4 text-sm sm:text-base text-[#4b7167] max-w-md">
+            Schedule hassle-free, free pickup for your old mobiles, laptops, batteries &amp; appliances.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              class="px-6 py-3 rounded-full text-sm font-medium bg-[#2f8d4e] text-white shadow-md hover:bg-[#277544] transition">
+              Schedule Free Pickup
+            </button>
+            <button
+              class="text-sm font-medium text-[#2f8d4e] hover:text-[#1f6236]">
+              How It Works
+            </button>
+          </div>
+        </div>
+
+        <!-- Right illustration (simple replica) -->
+        <div class="flex justify-center md:justify-end">
+          <div class="relative w-64 sm:w-72 lg:w-80">
+            <!-- Big bin -->
+            <div class="absolute -right-4 top-10 w-40 h-48 rounded-3xl bg-[#2f8d4e] flex items-center justify-center shadow-lg">
+              <div class="w-14 h-14 border-4 border-white rounded-full flex items-center justify-center">
+                <div class="w-8 h-8 border-2 border-white rounded-sm rotate-45"></div>
+              </div>
+            </div>
+
+            <!-- Laptop -->
+            <div class="relative mt-16 w-52 h-32 rounded-3xl bg-[#cbf0d6] shadow-md flex items-end justify-center">
+              <div class="w-40 h-5 bg-[#9ad7b2] rounded-b-xl"></div>
+            </div>
+
+            <!-- Phone -->
+            <div class="absolute -left-3 top-10 w-16 h-32 rounded-3xl bg-white shadow-md flex items-center justify-center">
+              <div class="w-7 h-14 rounded-2xl bg-[#cbf0d6]"></div>
+            </div>
+
+            <!-- Battery -->
+            <div class="absolute right-0 bottom-0 translate-y-5 w-16 h-20 bg-[#3ba35a] rounded-xl shadow-md flex items-center justify-center">
+              <div class="w-7 h-10 bg-[#cbf0d6] rounded"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-14 md:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-semibold text-[#052c23]">
+        How It Works
+      </h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-3xl shadow-sm border border-[#e6f1ea] px-6 py-8">
+          <div class="w-12 h-12 rounded-2xl bg-[#e6f7ec] mx-auto flex items-center justify-center mb-4">
+            <div class="w-6 h-10 rounded-xl bg-[#2f8d4e]"></div>
+          </div>
+          <h3 class="font-semibold text-[#052c23]">Book Pickup</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#4b7167]">
+            Enter your address &amp; choose time.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-3xl shadow-sm border border-[#e6f1ea] px-6 py-8">
+          <div class="w-12 h-12 rounded-2xl bg-[#e6f7ec] mx-auto flex items-center justify-center mb-4">
+            <div class="w-9 h-5 rounded-md bg-[#2f8d4e]"></div>
+          </div>
+          <h3 class="font-semibold text-[#052c23]">We Collect</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#4b7167]">
+            Our team collects e-waste from your doorstep.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-3xl shadow-sm border border-[#e6f1ea] px-6 py-8">
+          <div class="w-12 h-12 rounded-2xl bg-[#e6f7ec] mx-auto flex items-center justify-center mb-4">
+            <div class="w-8 h-8 rounded-full border-4 border-[#2f8d4e]"></div>
+          </div>
+          <h3 class="font-semibold text-[#052c23]">Safe Recycling</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#4b7167]">
+            We recycle all components responsibly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-WASTE CATEGORIES -->
+  <section class="pb-14 md:pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-semibold text-[#052c23]">
+        E-Waste Categories
+      </h2>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-5">
+        <!-- Each category card -->
+        <div class="bg-[#f0fbf4] rounded-3xl px-4 py-6 flex flex-col items-center">
+          <div class="w-10 h-14 rounded-2xl bg-[#2f8d4e] mb-3"></div>
+          <p class="text-xs sm:text-sm font-medium text-[#052c23]">Mobile<br>Phones</p>
+        </div>
+        <div class="bg-[#f0fbf4] rounded-3xl px-4 py-6 flex flex-col items-center">
+          <div class="w-12 h-10 rounded-lg bg-[#2f8d4e] mb-3"></div>
+          <p class="text-xs sm:text-sm font-medium text-[#052c23]">Laptops</p>
+        </div>
+        <div class="bg-[#f0fbf4] rounded-3xl px-4 py-6 flex flex-col items-center">
+          <div class="w-10 h-10 rounded-md bg-[#2f8d4e] mb-3"></div>
+          <p class="text-xs sm:text-sm font-medium text-[#052c23]">Batteries</p>
+        </div>
+        <div class="bg-[#f0fbf4] rounded-3xl px-4 py-6 flex flex-col items-center">
+          <div class="w-12 h-9 rounded-lg bg-[#2f8d4e] mb-3"></div>
+          <p class="text-xs sm:text-sm font-medium text-[#052c23] text-center">
+            Home<br>Appliances
+          </p>
+        </div>
+        <div class="bg-[#f0fbf4] rounded-3xl px-4 py-6 flex flex-col items-center">
+          <div class="w-10 h-8 rounded-lg bg-[#2f8d4e] mb-3"></div>
+          <p class="text-xs sm:text-sm font-medium text-[#052c23] text-center">
+            Computer<br>Parts
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="pb-14 md:pb-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-[#0c4b35] text-white rounded-3xl px-8 py-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between text-center gap-6">
+        <div>
+          <p class="text-2xl md:text-3xl font-semibold">25,000+ kg</p>
+          <p class="text-xs sm:text-sm text-[#bfe5d2]">e-waste recycled</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-semibold">10,000+</p>
+          <p class="text-xs sm:text-sm text-[#bfe5d2]">customers</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-semibold">1</p>
+          <p class="text-xs sm:text-sm text-[#bfe5d2]">planet saved</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl md:text-3xl font-semibold text-[#052c23]">
+        Testimonials
+      </h2>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <!-- Testimonial card -->
+        <div class="bg-[#f0fbf4] rounded-3xl px-6 py-7 text-left shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#f7ffe0] flex items-center justify-center">
+              <span class="text-sm font-bold text-[#2f8d4e]">JD</span>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-[#052c23]">John Doe</p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs sm:text-sm text-[#4b7167]">
+            “Very fast pickup &amp; certified recycling. Recommended.”
+          </p>
+        </div>
+
+        <div class="bg-[#f0fbf4] rounded-3xl px-6 py-7 text-left shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#f7ffe0] flex items-center justify-center">
+              <span class="text-sm font-bold text-[#2f8d4e]">JS</span>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-[#052c23]">Jane Smith</p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs sm:text-sm text-[#4b7167]">
+            “Excellent service… will definitely use it again!”
+          </p>
+        </div>
+
+        <div class="bg-[#f0fbf4] rounded-3xl px-6 py-7 text-left shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#f7ffe0] flex items-center justify-center">
+              <span class="text-sm font-bold text-[#2f8d4e]">MJ</span>
+            </div>
+            <div>
+              <p class="font-semibold text-sm text-[#052c23]">Mike Johnson</p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs sm:text-sm text-[#4b7167]">
+            Professional and environmentally-friendly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA (bottom part) -->
+  <section class="bg-white pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-semibold text-[#052c23]">
+          Have E-Waste <br />to Dispose?
+        </h2>
+        <p class="mt-4 text-sm text-[#4b7167] max-w-md">
+          Don’t let your old electronics end up in landfills. Book a pickup and
+          we’ll handle the rest with eco-friendly recycling.
+        </p>
+        <button
+          class="mt-6 px-6 py-3 rounded-full text-sm font-medium bg-[#2f8d4e] text-white shadow-md hover:bg-[#277544] transition">
+          Book a Pickup Now
+        </button>
+      </div>
+
+      <!-- Simple bottom illustration -->
+      <div class="flex justify-center md:justify-end">
+        <div class="relative w-64 sm:w-72 lg:w-80 h-56 bg-[#e4f7e7] rounded-full flex items-end justify-center overflow-hidden">
+          <div class="w-32 h-40 bg-white rounded-3xl shadow-md mb-4 flex flex-col items-center justify-center">
+            <div class="w-20 h-14 bg-[#cbf0d6] rounded-md mb-2"></div>
+            <div class="w-10 h-2 bg-[#9ad7b2] rounded-full"></div>
+          </div>
+          <div class="absolute bottom-2 right-10 w-16 h-28 bg-[#2f8d4e] rounded-3xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
