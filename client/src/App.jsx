@@ -14,8 +14,35 @@ import BloodDonor from '@/pages/BloodDonor'
 import OurWork from '@/pages/OurWork'
 import Contact from '@/pages/Contact'
 
+// Admin pages
+import AdminLogin from '@/pages/admin/AdminLogin'
+import AdminDashboard from '@/pages/admin/AdminDashboard'
+import AdminRegistrations from '@/pages/admin/AdminRegistrations'
+import AdminBloodDonors from '@/pages/admin/AdminBloodDonors'
+import AdminContacts from '@/pages/admin/AdminContacts'
+import AdminEvents from '@/pages/admin/AdminEvents'
+import AdminUsers from '@/pages/admin/AdminUsers'
+import AdminPayments from '@/pages/admin/AdminPayments'
+
 function AppRoutes() {
   const location = useLocation()
+  const isAdmin = location.pathname.startsWith('/admin')
+
+  // Admin routes — no Navbar/Footer/blobs
+  if (isAdmin) {
+    return (
+      <Routes location={location}>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/registrations" element={<AdminRegistrations />} />
+        <Route path="/admin/blood-donors" element={<AdminBloodDonors />} />
+        <Route path="/admin/contacts" element={<AdminContacts />} />
+        <Route path="/admin/events" element={<AdminEvents />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/payments" element={<AdminPayments />} />
+      </Routes>
+    )
+  }
 
   return (
     <AnimatePresence mode="wait">
@@ -36,18 +63,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="relative min-h-screen noise-overlay">
-        {/* Fixed ambient background */}
-        <GradientBlobs />
-        <MouseSpotlight />
-
-        {/* App shell */}
-        <Navbar />
-        <main className="relative z-10">
-          <AppRoutes />
-        </main>
-        <Footer />
-      </div>
+      <AdminAwareWrapper />
 
       <Toaster
         position="bottom-right"
@@ -69,5 +85,26 @@ export default function App() {
         }}
       />
     </BrowserRouter>
+  )
+}
+
+function AdminAwareWrapper() {
+  const location = useLocation()
+  const isAdmin = location.pathname.startsWith('/admin')
+
+  if (isAdmin) {
+    return <AppRoutes />
+  }
+
+  return (
+    <div className="relative min-h-screen noise-overlay">
+      <GradientBlobs />
+      <MouseSpotlight />
+      <Navbar />
+      <main className="relative z-10">
+        <AppRoutes />
+      </main>
+      <Footer />
+    </div>
   )
 }
