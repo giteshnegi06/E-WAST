@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Shield, Eye, EyeOff, Loader2 } from 'lucide-react'
 import api from '@/services/api'
+import toast from 'react-hot-toast'
 export default function AdminLogin() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })
@@ -12,7 +13,10 @@ export default function AdminLogin() {
     e.preventDefault()
     setLoading(true)
     try {
-      const { data } = await api.post('/auth/login', form)
+      const { data } = await api.post('/auth/login', {
+        ...form,
+        email: form.email.trim()
+      })
       if (data.user.role !== 'admin') {
         toast.error('Access denied. Admin only.')
         return

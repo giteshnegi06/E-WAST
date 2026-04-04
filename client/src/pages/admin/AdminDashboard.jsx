@@ -1,4 +1,12 @@
+import { useEffect, useState } from 'react'
 import api from '@/services/api'
+import {
+  Users, CalendarDays, ClipboardList, Droplets,
+  MessageSquare, CreditCard, Clock, TrendingUp,
+  AlertCircle, CheckCircle, ArrowUpRight,
+} from 'lucide-react'
+import AdminLayout from './AdminLayout'
+import { useAdminAuth } from './useAdminAuth'
 import { format } from 'date-fns'
 
 function KpiCard({ icon: Icon, label, value, subtext, color = '#5E6AD2', urgent }) {
