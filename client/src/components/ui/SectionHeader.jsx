@@ -40,7 +40,7 @@ export default function SectionHeader({
       className={`flex flex-col gap-3 ${alignClass} ${className}`}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-80px 0px 0px 0px' }}
     >
       {label && (
         <motion.span

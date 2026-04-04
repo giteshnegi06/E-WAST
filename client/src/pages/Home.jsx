@@ -1,12 +1,10 @@
 import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ChevronDown, Zap, Users, Trophy, Heart, MapPin, Calendar } from 'lucide-react'
+import { ArrowRight, ChevronDown, Zap, Users, Trophy, Heart, MapPin, Calendar, UserPlus } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import SectionHeader from '@/components/ui/SectionHeader'
-import { Card, StatCard } from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
-import CountUp from 'react-countup'
 import { useInView } from 'react-intersection-observer'
 
 // ── Stats Data ──────────────────────────────────────────────
@@ -75,6 +73,7 @@ export default function Home() {
       <EventsSection />
       <BloodCTASection />
       <WorkSection />
+      <VolunteerCTASection />
       <ContactCTASection />
     </PageWrapper>
   )
@@ -126,7 +125,7 @@ function HeroSection() {
           style={{ fontFamily: 'JetBrains Mono', fontSize: '0.72rem' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-          REGISTRATIONS OPEN — SPORTS FEST 2025
+          REGISTRATIONS OPEN — SPORTS FEST 2026
           <ArrowRight size={12} />
         </motion.div>
 
@@ -248,9 +247,7 @@ function StatsSection() {
               )}
               <div>
                 <div className={`stat-number ${stat.highlight ? 'gradient-text-accent' : 'text-text-primary'}`}>
-                  {inView ? (
-                    <CountUp end={stat.number} duration={2} separator="," />
-                  ) : 0}
+                  <span>{stat.number}</span>
                   <span style={{ fontSize: '0.6em', color: 'var(--accent)' }}>{stat.suffix}</span>
                 </div>
                 <div className="text-sm text-text-secondary mt-1">{stat.label}</div>
@@ -488,7 +485,7 @@ function ContactCTASection() {
           className="glass-card p-12 md:p-16 text-center flex flex-col items-center gap-6"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '-50px 0px 0px 0px' }}
           transition={{ duration: 0.6 }}
         >
           <span className="section-label">Get Involved</span>
@@ -515,3 +512,90 @@ function ContactCTASection() {
     </section>
   )
 }
+
+// ─────────────────────────────────────────────────────────────
+// VOLUNTEER CTA
+// ─────────────────────────────────────────────────────────────
+function VolunteerCTASection() {
+  return (
+    <section className="page-section bg-white/[0.02]">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-50px 0px 0px 0px' }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col items-start gap-6"
+          >
+            <span className="section-label text-purple-400" style={{ '--accent': '#A855F7' }}>
+              Join the Team
+            </span>
+            <h2 className="display-md text-balance" style={{ fontFamily: 'Outfit', fontWeight: 800, letterSpacing: '-0.03em' }}>
+              <span className="text-text-primary">Become a </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
+                Volunteer.
+              </span>
+            </h2>
+            <p className="text-text-secondary text-lg leading-relaxed max-w-xl">
+              We need passionate hands to organize sportsfests, coordinate blood drives, and guide our community initiatives.
+              Gain valuable leadership experience while making a true impact.
+            </p>
+            <ul className="flex flex-col gap-3 py-2 text-text-secondary">
+              <li className="flex items-center gap-3"><Zap size={18} className="text-purple-400" /> Event Management & Logistics</li>
+              <li className="flex items-center gap-3"><Heart size={18} className="text-red-400" /> Campaign Outreach</li>
+              <li className="flex items-center gap-3"><Users size={18} className="text-blue-400" /> Community Building</li>
+            </ul>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px 0px 0px 0px' }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="glass-card p-8 md:p-10"
+            style={{ borderColor: 'rgba(168, 85, 247, 0.2)' }}
+          >
+            <div className="text-center mb-8">
+              <h3 className="text-2xl text-text-primary mb-2" style={{ fontFamily: 'Outfit', fontWeight: 700 }}>
+                Volunteer Application
+              </h3>
+              <p className="text-sm text-text-tertiary">Take the first step to join our team.</p>
+            </div>
+            
+            <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+              <div>
+                <label className="text-xs text-text-tertiary mb-1.5 block font-mono">FULL NAME</label>
+                <input className="input-glass w-full" placeholder="John Doe" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs text-text-tertiary mb-1.5 block font-mono">PHONE</label>
+                  <input className="input-glass w-full" placeholder="+91 ..." />
+                </div>
+                <div>
+                  <label className="text-xs text-text-tertiary mb-1.5 block font-mono">CITY</label>
+                  <input className="input-glass w-full" placeholder="e.g. Rampur Bhushar" />
+                </div>
+              </div>
+              <div>
+                <label className="text-xs text-text-tertiary mb-1.5 block font-mono">HOW CAN YOU HELP?</label>
+                <select className="input-glass w-full text-text-secondary">
+                  <option value="">Select an area of interest</option>
+                  <option value="events">Events & Coordination</option>
+                  <option value="marketing">Marketing & Social Media</option>
+                  <option value="blood">Blood Drive Support</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <Button variant="primary" fullWidth size="md" className="mt-2 bg-purple-600 hover:bg-purple-700 hover:border-purple-500 text-white shadow-[0_0_15px_rgba(147,51,234,0.3)]">
+                Submit Application
+              </Button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
