@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Instagram, Twitter, Youtube, Send, CheckCircle2 } from 'lucide-react'
+import { Mail, Phone, MapPin, Instagram, Twitter, Youtube, Send, CheckCircle2 } from "lucide-react";
 import PageWrapper from '@/components/ui/PageWrapper'
 import SectionHeader from '@/components/ui/SectionHeader'
 import Button from '@/components/ui/Button'

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Heart, Target, Eye, Award, Users, Calendar, MapPin, Mail, Phone, Linkedin } from 'lucide-react'
+import { Heart, Target, Eye, Award, Users, Calendar, MapPin, Mail, Phone, Linkedin } from "lucide-react";
 import PageWrapper from '@/components/ui/PageWrapper'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { Card } from '@/components/ui/Card'

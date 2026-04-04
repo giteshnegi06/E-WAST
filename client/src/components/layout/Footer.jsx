@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Zap, Heart, Instagram, Twitter, Youtube, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react'
+import { Zap, Heart, Instagram, Twitter, Youtube, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 const navSections = [
   {
