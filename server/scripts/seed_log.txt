@@ -1,0 +1,7 @@
+🚀 Starting seedAdmin script...
+📁 Environment path: C:\Users\Admin\OneDrive\Desktop\new folder\anty\server\.env
+📁 Environment exists: true
+✅ Database connected.
+📧 Using admin email: giteshneg5@gmail.com
+✅ Admin user already exists.
+✅ Admin role verified.
