@@ -18,7 +18,7 @@ const contactInfo = [
   { icon: Mail, label: 'Email', value: 'contact@djnation.org', href: 'mailto:contact@djnation.org' },
   { icon: Phone, label: 'Phone', value: '+91 98765 43210', href: 'tel:+919876543210' },
   { icon: Phone, label: 'Emergency (Blood)', value: '+91 80080 01234', href: 'tel:+918008001234' },
-  { icon: MapPin, label: 'Address', value: 'DJ Nation HQ, Banjara Hills, Hyderabad – 500034', href: '#map' },
+  { icon: MapPin, label: 'Address', value: 'DJ Nation HQ, Rapmur Bhushar, Shimla - 172001', href: '#map' },
 ]
 
 const socials = [
