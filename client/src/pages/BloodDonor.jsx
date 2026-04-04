@@ -145,9 +145,9 @@ export default function BloodDonor() {
       <section className="sticky top-16 z-20 py-4 border-b border-border-soft" style={{ background: 'rgba(5,5,6,0.9)', backdropFilter: 'blur(20px)' }}>
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary" />
+            <Search size={16} className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 text-text-tertiary" />
             <input
-              className="input-glass pl-11"
+              className="input-glass md:pl-8  w-full"
               placeholder="Search by area, name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
