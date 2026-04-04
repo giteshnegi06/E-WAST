@@ -1,14 +1,15 @@
 import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Calendar, MapPin, Trophy, Users, Clock, ArrowLeft, CheckCircle2, ChevronRight } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import Button from '@/components/ui/Button'
+import toast from 'react-hot-toast'
 
 // In production this would come from an API
 const eventData = {
-  'super-cup-2025': {
-    id: 'super-cup-2025',
+  'volleyball-2025': {
+    id: 'volleyball-2025',
     category: 'Volleyball',
     emoji: '🏐',
     title: 'Volleyball League 2025',
@@ -52,6 +53,7 @@ const steps = ['Team Details', 'Player Info', 'Documents', 'Payment']
 
 export default function SportsFest() {
   const { slug } = useParams()
+  const navigate = useNavigate()
   const event = eventData[slug]
   const [step, setStep] = useState(0)
   const [regType, setRegType] = useState('team')
@@ -324,7 +326,12 @@ export default function SportsFest() {
                 )}
 
                 {/* Step 4 — Payment */}
-                {step === 3 && (
+                {step === 3 && (() => {
+                  const feeStr = event.teamFee || event.fee || '0'
+                  const feeNum = parseInt(feeStr.replace(/[^\d]/g, ''), 10) || 0
+                  const total = feeNum + 50
+                  
+                  return (
                   <div className="flex flex-col gap-4">
                     <div className="p-4 rounded-xl bg-white/[0.03] border border-border-soft">
                       <div className="flex justify-between text-sm mb-2">
@@ -338,7 +345,7 @@ export default function SportsFest() {
                       <div className="divider mb-3" />
                       <div className="flex justify-between font-display font-700" style={{ fontFamily: 'Outfit', fontWeight: 700 }}>
                         <span className="text-text-primary">Total</span>
-                        <span className="gradient-text-accent">₹5,050</span>
+                        <span className="gradient-text-accent">₹{total.toLocaleString('en-IN')}</span>
                       </div>
                     </div>
 
@@ -346,14 +353,18 @@ export default function SportsFest() {
                       🔒 Secured by Razorpay · UPI, Cards, Net Banking
                     </div>
 
-                    <Button variant="primary" fullWidth size="lg">
-                      Pay ₹5,050 via Razorpay
+                    <Button variant="primary" fullWidth size="lg" onClick={() => {
+                        toast.success("Payment successful! Registration confirmed.");
+                        setTimeout(() => navigate('/sports'), 2000);
+                    }}>
+                      Pay ₹{total.toLocaleString('en-IN')} via Razorpay
                     </Button>
                     <button onClick={() => setStep(2)} className="text-sm text-text-tertiary text-center hover:text-text-secondary transition-colors">
                       ← Back
                     </button>
                   </div>
-                )}
+                  )
+                })()}
 
                 {/* Deadline warning */}
                 <div className="mt-5 flex items-center gap-2 text-xs text-warning p-3 rounded-xl border border-warning/20 bg-warning/5">

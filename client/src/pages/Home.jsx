@@ -1,7 +1,8 @@
 import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, animate } from 'framer-motion'
 import { ArrowRight, ChevronDown, Zap, Users, Trophy, Heart, MapPin, Calendar, UserPlus } from 'lucide-react'
+import toast from 'react-hot-toast'
 import PageWrapper from '@/components/ui/PageWrapper'
 import SectionHeader from '@/components/ui/SectionHeader'
 import Button from '@/components/ui/Button'
@@ -247,7 +248,7 @@ function StatsSection() {
               )}
               <div>
                 <div className={`stat-number ${stat.highlight ? 'gradient-text-accent' : 'text-text-primary'}`}>
-                  <span>{stat.number}</span>
+                  <AnimatedNumber value={stat.number} inView={inView} />
                   <span style={{ fontSize: '0.6em', color: 'var(--accent)' }}>{stat.suffix}</span>
                 </div>
                 <div className="text-sm text-text-secondary mt-1">{stat.label}</div>
@@ -258,6 +259,26 @@ function StatsSection() {
       </div>
     </section>
   )
+}
+
+function AnimatedNumber({ value, inView }) {
+  const nodeRef = useRef(null)
+  
+  useEffect(() => {
+    const node = nodeRef.current
+    if (!node || !inView) return
+    
+    const controls = animate(0, value, {
+      duration: 2,
+      ease: 'easeOut',
+      onUpdate(v) {
+        node.textContent = Math.round(v).toLocaleString()
+      }
+    })
+    return () => controls.stop()
+  }, [value, inView])
+
+  return <span ref={nodeRef}>0</span>
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -563,7 +584,10 @@ function VolunteerCTASection() {
               <p className="text-sm text-text-tertiary">Take the first step to join our team.</p>
             </div>
             
-            <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="flex flex-col gap-4" onSubmit={(e) => {
+              e.preventDefault();
+              toast.success("Application received! Our team will contact you shortly.");
+            }}>
               <div>
                 <label className="text-xs text-text-tertiary mb-1.5 block font-mono">FULL NAME</label>
                 <input className="input-glass w-full" placeholder="John Doe" />
