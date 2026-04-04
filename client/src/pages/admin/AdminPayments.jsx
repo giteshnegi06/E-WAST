@@ -1,12 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Search, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 function StatusBadge({ status }) {
   const map = {
@@ -36,11 +33,10 @@ export default function AdminPayments() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (statusFilter) params.status = statusFilter
-      const { data } = await axios.get(`${API}/admin/payments`, { params, headers: { Authorization: `Bearer ${token}` } })
+      const { data } = await api.get('/admin/payments', { params })
       setPayments(data.data)
       setTotal(data.total)
     } catch {

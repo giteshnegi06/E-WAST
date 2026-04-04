@@ -1,15 +1,5 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
-import {
-  Users, CalendarDays, ClipboardList, Droplets,
-  MessageSquare, CreditCard, Clock, TrendingUp,
-  AlertCircle, CheckCircle, ArrowUpRight,
-} from 'lucide-react'
-import AdminLayout from './AdminLayout'
-import { useAdminAuth, getAuthHeaders } from './useAdminAuth'
+import api from '@/services/api'
 import { format } from 'date-fns'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 function KpiCard({ icon: Icon, label, value, subtext, color = '#5E6AD2', urgent }) {
   return (
@@ -109,7 +99,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const token = localStorage.getItem('admin_token')
     if (!token) return
-    axios.get(`${API}/admin/dashboard`, { headers: { Authorization: `Bearer ${token}` } })
+    api.get('/admin/dashboard')
       .then((r) => setData(r.data.data))
       .catch(() => {})
       .finally(() => setLoading(false))

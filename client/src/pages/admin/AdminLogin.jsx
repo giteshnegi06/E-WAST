@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Shield, Eye, EyeOff, Loader2 } from 'lucide-react'
-import axios from 'axios'
-import toast from 'react-hot-toast'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
-
+import api from '@/services/api'
 export default function AdminLogin() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })
@@ -16,7 +12,7 @@ export default function AdminLogin() {
     e.preventDefault()
     setLoading(true)
     try {
-      const { data } = await axios.post(`${API}/auth/login`, form)
+      const { data } = await api.post('/auth/login', form)
       if (data.user.role !== 'admin') {
         toast.error('Access denied. Admin only.')
         return

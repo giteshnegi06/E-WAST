@@ -1,12 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Search, RefreshCw, Trash2, CheckCircle, XCircle, ChevronLeft, ChevronRight, Plus, Edit2 } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 
@@ -16,10 +13,7 @@ function DonorRow({ donor, onUpdate, onDelete }) {
   const toggleVerify = async () => {
     setVerifying(true)
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.patch(`${API}/admin/blood/${donor._id}`, { isVerified: !donor.isVerified }, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
+      await api.patch(`/admin/blood/${donor._id}`, { isVerified: !donor.isVerified })
       toast.success(donor.isVerified ? 'Verification removed' : 'Donor verified!')
       onUpdate()
     } catch {
@@ -31,10 +25,7 @@ function DonorRow({ donor, onUpdate, onDelete }) {
 
   const toggleActive = async () => {
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.patch(`${API}/admin/blood/${donor._id}`, { isActive: !donor.isActive }, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
+      await api.patch(`/admin/blood/${donor._id}`, { isActive: !donor.isActive })
       toast.success(donor.isActive ? 'Donor deactivated' : 'Donor activated')
       onUpdate()
     } catch {
@@ -150,12 +141,11 @@ export default function AdminBloodDonors() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (bloodGroup) params.bloodGroup = bloodGroup
-      const { data } = await axios.get(`${API}/admin/blood`, {
-        params, headers: { Authorization: `Bearer ${token}` },
+      const { data } = await api.get('/admin/blood', {
+        params,
       })
       setDonors(data.data)
       setTotal(data.total)
@@ -171,8 +161,7 @@ export default function AdminBloodDonors() {
   const handleDelete = async (id) => {
     if (!confirm('Remove this donor? This cannot be undone.')) return
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.delete(`${API}/admin/blood/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      await api.delete(`/admin/blood/${id}`)
       toast.success('Donor removed')
       fetch()
     } catch {

@@ -1,12 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Search, RefreshCw, Trash2, Plus, Edit2, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const CATEGORIES = ['Football', 'Cricket', 'Kabaddi', 'Athletics', 'Basketball', 'Volleyball', 'Other']
 const EVENT_STATUSES = ['draft', 'published', 'registration_closed', 'ongoing', 'completed', 'cancelled']
@@ -54,11 +51,10 @@ function EventModal({ event, onClose, onSave }) {
     }
     setSaving(true)
     try {
-      const token = localStorage.getItem('admin_token')
       if (isEdit) {
-        await axios.patch(`${API}/admin/events/${event._id}`, form, { headers: { Authorization: `Bearer ${token}` } })
+        await api.patch(`/admin/events/${event._id}`, form)
       } else {
-        await axios.post(`${API}/admin/events`, form, { headers: { Authorization: `Bearer ${token}` } })
+        await api.post('/admin/events', form)
       }
       toast.success(isEdit ? 'Event updated!' : 'Event created!')
       onSave()
@@ -171,12 +167,11 @@ export default function AdminEvents() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (statusFilter) params.status = statusFilter
-      const { data } = await axios.get(`${API}/admin/events`, {
-        params, headers: { Authorization: `Bearer ${token}` },
+      const { data } = await api.get('/admin/events', {
+        params,
       })
       setEvents(data.data)
       setTotal(data.total)
@@ -192,8 +187,7 @@ export default function AdminEvents() {
   const handleDelete = async (id) => {
     if (!confirm('Delete this event? All related data may be affected.')) return
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.delete(`${API}/admin/events/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      await api.delete(`/admin/events/${id}`)
       toast.success('Event deleted')
       fetch()
     } catch {

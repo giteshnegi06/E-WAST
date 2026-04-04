@@ -1,12 +1,10 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Search, RefreshCw, Trash2, ChevronLeft, ChevronRight, Shield, ShieldOff } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 const ROLES = ['user', 'volunteer', 'admin']
 
 export default function AdminUsers() {
@@ -23,11 +21,10 @@ export default function AdminUsers() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (roleFilter) params.role = roleFilter
-      const { data } = await axios.get(`${API}/admin/users`, { params, headers: { Authorization: `Bearer ${token}` } })
+      const { data } = await api.get('/admin/users', { params })
       setUsers(data.data)
       setTotal(data.total)
     } catch {
@@ -41,8 +38,7 @@ export default function AdminUsers() {
 
   const updateUser = async (id, payload) => {
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.patch(`${API}/admin/users/${id}`, payload, { headers: { Authorization: `Bearer ${token}` } })
+      await api.patch(`/admin/users/${id}`, payload)
       toast.success('User updated')
       fetch()
     } catch {
@@ -53,8 +49,7 @@ export default function AdminUsers() {
   const handleDelete = async (id, name) => {
     if (!confirm(`Delete user "${name}"? This cannot be undone.`)) return
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.delete(`${API}/admin/users/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      await api.delete(`/admin/users/${id}`)
       toast.success('User deleted')
       fetch()
     } catch {

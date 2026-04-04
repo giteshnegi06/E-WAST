@@ -1,5 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import {
@@ -8,8 +7,6 @@ import {
 } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const STATUS_OPTIONS = ['', 'pending_payment', 'pending_approval', 'approved', 'rejected', 'cancelled']
 
@@ -42,11 +39,9 @@ function Modal({ reg, onClose, onUpdate }) {
   const handleSave = async () => {
     setSaving(true)
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.patch(
-        `${API}/admin/registrations/${reg._id}/status`,
-        { status, adminNote: note },
-        { headers: { Authorization: `Bearer ${token}` } }
+      await api.patch(
+        `/admin/registrations/${reg._id}/status`,
+        { status, adminNote: note }
       )
       toast.success('Registration updated!')
       onUpdate()
@@ -175,13 +170,11 @@ export default function AdminRegistrations() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (status) params.status = status
-      const { data } = await axios.get(`${API}/admin/registrations`, {
+      const { data } = await api.get('/admin/registrations', {
         params,
-        headers: { Authorization: `Bearer ${token}` },
       })
       setRegistrations(data.data)
       setTotal(data.total)
@@ -197,10 +190,7 @@ export default function AdminRegistrations() {
   const handleDelete = async (id) => {
     if (!confirm('Delete this registration? This cannot be undone.')) return
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.delete(`${API}/admin/registrations/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
+      await api.delete(`/admin/registrations/${id}`)
       toast.success('Deleted')
       fetch()
     } catch {

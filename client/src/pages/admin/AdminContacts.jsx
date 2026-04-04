@@ -1,12 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
-import axios from 'axios'
+import api from '@/services/api'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
 import { Search, RefreshCw, Trash2, ChevronLeft, ChevronRight, MessageSquare, Eye } from 'lucide-react'
 import AdminLayout from './AdminLayout'
 import { useAdminAuth } from './useAdminAuth'
-
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const STATUSES = ['new', 'read', 'replied', 'resolved']
 
@@ -39,11 +36,9 @@ function ContactModal({ contact, onClose, onUpdate }) {
   const handleSave = async () => {
     setSaving(true)
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.patch(
-        `${API}/admin/contacts/${contact._id}`,
-        { status, adminNote: note },
-        { headers: { Authorization: `Bearer ${token}` } }
+      await api.patch(
+        `/admin/contacts/${contact._id}`,
+        { status, adminNote: note }
       )
       toast.success('Updated!')
       onUpdate()
@@ -177,12 +172,11 @@ export default function AdminContacts() {
   const fetch = useCallback(async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem('admin_token')
       const params = { page, limit: LIMIT }
       if (search) params.search = search
       if (statusFilter) params.status = statusFilter
-      const { data } = await axios.get(`${API}/admin/contacts`, {
-        params, headers: { Authorization: `Bearer ${token}` },
+      const { data } = await api.get('/admin/contacts', {
+        params,
       })
       setContacts(data.data)
       setTotal(data.total)
@@ -198,8 +192,7 @@ export default function AdminContacts() {
   const handleDelete = async (id) => {
     if (!confirm('Delete this message?')) return
     try {
-      const token = localStorage.getItem('admin_token')
-      await axios.delete(`${API}/admin/contacts/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+      await api.delete(`/admin/contacts/${id}`)
       toast.success('Deleted')
       fetch()
     } catch {
